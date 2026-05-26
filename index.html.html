@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>رسالة مخصوص</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: 'Tahoma', sans-serif;
+    }
+
+    body{
+      overflow:hidden;
+      background: linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#ff4b91);
+      background-size: 400% 400%;
+      animation: bg 12s ease infinite;
+      height:100vh;
+      color:white;
+    }
+
+    @keyframes bg{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+
+    .hearts{
+      position:fixed;
+      width:100%;
+      height:100%;
+      overflow:hidden;
+      z-index:0;
+    }
+
+    .heart{
+      position:absolute;
+      bottom:-50px;
+      color:#ff6aa2;
+      animation: float 8s linear infinite;
+      opacity:.7;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+      }
+      20%{
+        opacity:1;
+      }
+      100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+      }
+    }
+
+    .login-box,
+    .content{
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      z-index:2;
+      width:90%;
+      max-width:800px;
+      text-align:center;
+      backdrop-filter: blur(15px);
+      background: rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.2);
+      border-radius:25px;
+      padding:40px;
+      box-shadow:0 0 40px rgba(0,0,0,.4);
+    }
+
+    h1{
+      font-size:42px;
+      margin-bottom:20px;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow{
+      from{
+        text-shadow:0 0 10px #ff5ca8;
+      }
+      to{
+        text-shadow:0 0 25px #ffb3d1;
+      }
+    }
+
+    input{
+      width:100%;
+      padding:15px;
+      border:none;
+      outline:none;
+      border-radius:15px;
+      margin-top:20px;
+      font-size:18px;
+      text-align:center;
+    }
+
+    button{
+      margin-top:20px;
+      padding:15px 40px;
+      border:none;
+      border-radius:15px;
+      background:#ff4b91;
+      color:white;
+      font-size:18px;
+      cursor:pointer;
+      transition:.4s;
+    }
+
+    button:hover{
+      transform:scale(1.1);
+      background:#ff6ba7;
+      box-shadow:0 0 20px #ff6ba7;
+    }
+
+    .content{
+      display:none;
+      overflow-y:auto;
+      max-height:90vh;
+    }
+
+    .text{
+      font-size:22px;
+      line-height:2.2;
+      animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .typewriter{
+      overflow:hidden;
+      border-left:3px solid white;
+      white-space:nowrap;
+      animation:
+      typing 5s steps(40,end),
+      blink .7s infinite;
+      width:fit-content;
+      margin:auto;
+    }
+
+    @keyframes typing{
+      from{width:0}
+      to{width:100%}
+    }
+
+    @keyframes blink{
+      50%{
+        border-color:transparent;
+      }
+    }
+
+    .music{
+      margin-top:25px;
+    }
+
+    .stars{
+      position:absolute;
+      width:100%;
+      height:100%;
+      background:url('https://i.ibb.co/7QpKsCX/stars.png');
+      animation: moveStars 90s linear infinite;
+      opacity:.4;
+    }
+
+    @keyframes moveStars{
+      from{
+        background-position:0 0;
+      }
+      to{
+        background-position:10000px 5000px;
+      }
+    }
+
+    .error{
+      margin-top:15px;
+      color:#ffb3b3;
+      display:none;
+    }
+
+    ::-webkit-scrollbar{
+      width:8px;
+    }
+
+    ::-webkit-scrollbar-thumb{
+      background:#ff5ca8;
+      border-radius:10px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="hearts"></div>
+
+<div class="login-box" id="loginBox">
+  <h1 class="typewriter">في حاجة هنا ليكي</h1>
+
+  <input type="password" id="password" placeholder="اكتبي الباسورد">
+
+  <button onclick="checkPassword()">افتحي</button>
+
+  <div class="error" id="error">
+    الباسورد غلط
+  </div>
+</div>
+
+<div class="content" id="content">
+  <h1>بصي بقا</h1>
+
+  <div class="text">
+
+    <p>
+      انا مش بعرف اقول كلام حلو اوي
+      بس معاكي بحس ان الكلام بيطلع لوحده
+      وبقيت بحب الحاجات اللي عمري ما كنت بهتم بيها
+      بقيت استنى الرسايل
+      واستنى الضحكة
+      واستنى اي تفاصيل حتى لو صغيرة
+    </p>
+
+    <br>
+
+    <p>
+      انتي جيتي في وقت كنت تايه فيه بشكل غريب
+      وكل حاجة كانت ماشية وخلاص
+      لحد ما بقيت احس ان اليوم ليه طعم مختلف
+      حتى الزعل لما بيكون موجود
+      مجرد كلام بسيط منك بيهون الدنيا كلها
+    </p>
+
+    <br>
+
+    <p>
+      اكتر حاجة بحبها
+      اني ببقى على طبيعتي
+      من غير ما افكر كتير
+      ولا احاول ابان شخص تاني
+      وده احساس نادر اوي
+    </p>
+
+    <br>
+
+    <p>
+      ساعات ببقى عايز احكيلك كلام كتير
+      بس لما تيجي اللحظة
+      مبعرفش اقول غير ان وجودك فارق معايا فعلا
+      وانك بقيتي جزء مهم من يومي
+      غصب عني
+    </p>
+
+    <br>
+
+    <p>
+      بحب الطريقة اللي بتضحكي بيها
+      وبحب خناقنا التافه
+      وبحب انك بتفهميني حتى لما مبتكلمش
+      وبحب اني اول ما يحصل اي حاجة
+      تيجي في بالي تلقائي
+    </p>
+
+    <br>
+
+    <p>
+      يمكن انا مش اشطر حد في التعبير
+      ومش كل مرة بعرف اوصف اللي جوايا
+      بس الحقيقة الوحيدة
+      اني مرتاح
+      ومبسوط
+      وقلبي بيهدى لما بتكوني موجودة
+    </p>
+
+    <br>
+
+    <p>
+      نفسي افضل قريب
+      ونفضل نحكي ونضحك
+      ونفضل فاكرين اللحظات الصغيرة دي
+      عشان دي اكتر حاجات بتعيش
+    </p>
+
+    <br>
+
+    <p>
+      ولو الدنيا كلها بقت دوشة
+      ف انتي الحاجة الوحيدة اللي بتحسسني بالراحة
+      وده كفاية اوي بالنسبة ليا
+    </p>
+
+    <br>
+
+    <p>
+      انا كتبت كل ده عشانك
+      وعشان فعلا وجودك فارق معايا
+      اكتر ما انتي متخيلة
+    </p>
+
+  </div>
+
+  <div class="music">
+    <audio controls autoplay loop>
+      <source src="g:\تليفوني\حب ولفلفة\Albumaty.Com_bhaa_sltan_maaya.mp3" type="audio/mp3">
+    </audio>
+  </div>
+</div>
+
+<script>
+
+  function checkPassword(){
+    let pass = document.getElementById("password").value;
+
+    if(pass === "Shahd"){
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("content").style.display = "block";
+    }else{
+      document.getElementById("error").style.display = "block";
+    }
+  }
+
+  const heartsContainer = document.querySelector('.hearts');
+
+  function createHeart(){
+    const heart = document.createElement('div');
+
+    heart.classList.add('heart');
+
+    heart.innerHTML = '❤';
+
+    heart.style.left = Math.random() * 100 + 'vw';
+
+    heart.style.fontSize = Math.random() * 30 + 20 + 'px';
+
+    heart.style.animationDuration = Math.random() * 5 + 5 + 's';
+
+    heartsContainer.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 10000);
+  }
+
+  setInterval(createHeart, 250);
+
+</script>
+
+</body>
+</html>
